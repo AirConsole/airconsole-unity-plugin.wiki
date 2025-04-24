@@ -33,13 +33,13 @@ Please first follow [Updating the Unity Plugin to a newer version](https://githu
 
 
 
-# 4 Important changes for Automobile
+# 4 Important changes for Automotive
 
-We implemented new features that Automobile Android games must use to work correctly and pass partner testing.
+We implemented new features that Automotive Android games must use to work correctly and pass partner testing.
 
 
-With version 2.6.0 the camera resizing has been replaced for Automobile.
-AirConsole now provides `AirConsole.instance.OnSafeAreaChanged`, an event which provides a safeArea in camera pixelRect coordinates. Automobile games are required to use this feature
+With version 2.6.0 the camera resizing has been replaced for Automotive.
+AirConsole now provides `AirConsole.instance.OnSafeAreaChanged`, an event which provides a safeArea in camera pixelRect coordinates. Automotive games are required to use this feature
 
 To enable it, games need to enable the checkbox `Native Game Sizing` on the AirConsole component, rebuild the WebGL game and upload that new version.
 
