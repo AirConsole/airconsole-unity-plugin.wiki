@@ -30,3 +30,117 @@ We aim to automate all steps before the final release but for now please execute
 # 3 Upgrading from older AirConsole plugin versions
 
 Please first follow [Updating the Unity Plugin to a newer version](https://github.com/AirConsole/airconsole-unity-plugin/wiki/Upgrading-the-Unity-Plugin-to-a-newer-version)
+
+
+
+# 4 Important changes for Automobile
+
+We implemented new features that Automobile Android games must use to work correctly and pass partner testing.
+
+
+With version 2.6.0 the camera resizing has been replaced for Automobile.
+AirConsole now provides `AirConsole.instance.OnSafeAreaChanged`, an event which provides a safeArea in camera pixelRect coordinates. Automobile games are required to use this feature
+
+To enable it, games need to enable the checkbox `Native Game Sizing` on the AirConsole component, rebuild the WebGL game and upload that new version.
+
+![image](https://github.com/user-attachments/assets/1c69a6d7-8770-440b-87ad-eb9665917cbe)
+
+
+Games that also use `Android UI Resize Mode` *Resize Camera* will have the main camera automatically adapted - if your game uses multiple cameras or splitscreen, you will want to make sure, that you set `Android UI Resize Mode` to *No Resizing*
+
+
+Due to this change, the *AndroidUIResizeMode.ResizeCameraAndReferenceResolution* is no longer supported if Native Game Sizing is active.
+
+
+Here is an example component showing this feature in the context of a UI camera.
+
+```cs
+using UnityEngine;
+using UnityEngine.UI;
+using System.Collections;
+using NDream.AirConsole;
+
+[RequireComponent( typeof( Camera ) )]
+public class CameraCanvasUpdater: MonoBehaviour
+{
+    [SerializeField] [AssignComponent] Camera m_camera;
+    Canvas[] m_allSceneCanvases;
+    CanvasScaler[] m_allSceneCanvasScalers;
+    Vector2[] m_referenceResolutions;
+
+    void Awake()
+    {
+        if (AirConsole.instance && AirConsole.instance.IsAirConsoleUnityPluginReady()) {
+            HandleSafeAreaChanged(AirConsole.instance.SafeArea);
+        } 
+            
+        var canvasObjects = GameObject.FindGameObjectsWithTag("Canvas");
+        canvasObjects = canvasObjects.AllRemoved( x => x.RequestComponent< CanvasCameraAssignment >() != null );
+        m_allSceneCanvases = canvasObjects.ConvertAll(x => x.RequireComponent<Canvas>());
+        m_allSceneCanvasScalers = canvasObjects.ConvertAll(x => x.RequireComponent<CanvasScaler>());
+        m_referenceResolutions = m_allSceneCanvasScalers.ConvertAll( x => x.referenceResolution );
+        Camera.onPreRender += OnPreRenderCamera;
+
+        for (int i = 0; i < m_allSceneCanvases.Length; ++i)
+        {
+            if( m_allSceneCanvases[i] != null )
+            { 
+                m_allSceneCanvases[i].worldCamera = m_camera;
+            }
+        }
+        
+        AirConsole.instance.OnSafeAreaChanged += HandleSafeAreaChanged;
+
+        Canvas[] canvases = FindObjectsOfType<Canvas>();
+        for (int i = 0; i < canvases.Length; ++i)
+        {
+            AssignCanvasToCamera( canvases[i], "Canvas" );
+        }
+    }
+    
+    private void AssignCanvasToCamera( Canvas _canvas, string filterTag )
+    {
+        if (_canvas.CompareTag(filterTag)) {
+            _canvas.worldCamera = m_camera;
+        }
+    }
+
+    private void HandleSafeAreaChanged(Rect newSafeArea) {
+        m_camera.pixelRect = newSafeArea; 
+    }
+
+    void OnDestroy()
+    {
+        Camera.onPreRender -= OnPreRenderCamera;
+
+        //restore the old aspect ratio
+        for (int i = 0; i < m_allSceneCanvases.Length; ++i)
+        {
+            m_allSceneCanvasScalers[i].referenceResolution = m_referenceResolutions[ i ];
+        }
+
+        if (AirConsole.instance) {
+            AirConsole.instance.OnSafeAreaChanged -= HandleSafeAreaChanged;
+        }
+    }
+
+    void OnPreRenderCamera( Camera _camera )
+    {
+        if (_camera == m_camera)
+        {
+            for (int i = 0; i < m_allSceneCanvases.Length; ++i)
+            {
+                if( m_allSceneCanvases[i] != null )
+                { 
+                    m_allSceneCanvases[i].worldCamera = m_camera;
+                    Vector2 actualReferenceResolution =  m_referenceResolutions[ i ].DividedBy( m_camera.rect.size );
+                    m_allSceneCanvasScalers[i].referenceResolution = actualReferenceResolution;
+                }
+                
+            }
+        }
+    }
+	
+}
+
+```
