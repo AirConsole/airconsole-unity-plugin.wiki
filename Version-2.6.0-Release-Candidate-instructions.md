@@ -4,7 +4,7 @@ Following are instructions as of 2.6.0 RC1.
 
 # 1. Setting up in a new project
 
-In this case, the only thing you need to do is download [airconsole-unity-plugin-v2.6.0-rc1.unitypackage](https://github.com/AirConsole/airconsole-unity-plugin/blob/marc-improve-plugin-for-upgrades/Builds/airconsole-unity-plugin-v2.6.0-rc1.unitypackage?raw=true) and import it (see 1.1). Afterwards please follow the normal instructions.
+In this case, the only thing you need to do is download [airconsole-unity-plugin-v2.6.0-rc1.unitypackage](https://github.com/AirConsole/airconsole-unity-plugin/blob/release/2.6.0/Builds/airconsole-unity-plugin-v2.6.0-rc1.unitypackage?raw=true) and import it (see 1.1). Afterwards please follow the normal instructions.
 
 
 ## 1.1 Importing the release candidate package
