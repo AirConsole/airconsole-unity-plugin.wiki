@@ -45,14 +45,19 @@ To enable it, games need to enable the checkbox `Native Game Sizing` on the AirC
 
 ![image](https://github.com/user-attachments/assets/1c69a6d7-8770-440b-87ad-eb9665917cbe)
 
+To support you in the implementation and validation of your implementation, we added a new editor tool, called *SafeArea Tester* that you can find in the Unity Editor under *Window/AirConsole/SafeArea Tester*
+![image](https://github.com/user-attachments/assets/4f788f89-448a-430d-9203-3ec722c37e77)
 
-Games that also use `Android UI Resize Mode` *Resize Camera* will have the main camera automatically adapted - if your game uses multiple cameras or splitscreen, you will want to make sure, that you set `Android UI Resize Mode` to *No Resizing*
+Using this, you can simulate different SafeAreas during Unity Editor PlayMode to identify problems early and address them easily and quickly.
+
+
+*Important:* Games that use `Android UI Resize Mode` *Resize Camera* will have the main camera automatically adapted. If your game uses multiple cameras or splitscreen, you will want to make sure, that you set `Android UI Resize Mode` to *No Resizing*
 
 
 Due to this change, the *AndroidUIResizeMode.ResizeCameraAndReferenceResolution* is no longer supported if Native Game Sizing is active.
 
 
-Here is an example component showing this feature in the context of a UI camera.
+Here is an example component showing the new SafeArea capabilities in the context of a UI camera that handles uniform resizing.
 
 ```cs
 using UnityEngine;
