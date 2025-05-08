@@ -1,4 +1,4 @@
-## Upgrading v2.6.0
+## Upgrading to v2.6.0
 
 With the airconsole-unity-plugin 2.6.0 we introduce new capabilities and Assembly Definitions.
 Due to that, we needed to update the folder structure and code locations, an operation Unity Packages are not able to automatically take care of.
