@@ -14,7 +14,7 @@ you can alternatively also delete the complete `Assets/AirConsole` directory fro
 - either the code that depends on AirConsole is temporally disabled (by using an Assembly Definition that is excluded on the current platform for example)
 - or import the package `Assets/AirConsole/airconsole-code.unitypackage` manually
 
-3. If you do not have any custom additions to the android manifest or gradle files, you can delete `Assets/Plugins/Android`. We now ensure that the build gets correctly prepared and configured with the AirConsole requirements for TV and Automotive platforms.
+3. If you do not have any custom additions to the AndroidManifest or gradle files, you can delete `Assets/Plugins/Android`. We now ensure that the build gets correctly prepared and configured with the AirConsole requirements for TV and Automotive platforms.
 
 *Important note:* Unity 2019 is no longer supported. With this, we also remove the `Assets/WebGLTemplates/Airconsole` template.
 
