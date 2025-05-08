@@ -15,7 +15,7 @@ you can alternatively also delete the complete `Assets/AirConsole` directory fro
 - or import the package `Assets/AirConsole/airconsole-code.unitypackage` manually
 
 3. The version of the airconsole api has changed.
-   Search for a script usage like `<script src="https://www.airconsole.com/api/airconsole-1.8.0.js"></script>`, `<script src="https://www.airconsole.com/api/airconsole-1.9.0.js"></script>` or `<script src="https://www.airconsole.com/api/airconsole-latest.js"></script>` and replace it with `<script src="https://www.airconsole.com/api/airconsole-1.10.0.js"></script>`
+   Search for a script usage like `src="https://www.airconsole.com/api/airconsole-1.8.0.js"`, `src="https://www.airconsole.com/api/airconsole-1.9.0.js"` or `src="https://www.airconsole.com/api/airconsole-latest.js"` and replace it with `src="https://www.airconsole.com/api/airconsole-1.10.0.js"`
 
 4. If you do not have any custom additions to the AndroidManifest or gradle files, you can delete `Assets/Plugins/Android`. We now ensure that the build gets correctly prepared and configured with the AirConsole requirements for TV and Automotive platforms.
 
