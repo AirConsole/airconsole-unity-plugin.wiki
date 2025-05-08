@@ -1,6 +1,27 @@
 
 # Upgrade the Unity Plugin to the current version
 
+## Upgrading v2.6.0
+
+With the airconsole-unity-plugin 2.6.0 we introduce new capabilities and Assembly Definitions.
+Due to that, we needed to update the folder structure and code locations, an operation Unity Packages are not able to automatically take care of.
+
+1. Before importing the plugin, delete the following directories.
+  - `Assets/AirConsole/examples`
+  - `Assets/AirConsole/scripts`
+  - `Assets/AirConsole/unity-webview`
+  
+you can alternatively also delete the complete `Assets/AirConsole` directory from your project.
+
+2. For the upgrade process to work correctly, you need to ensure that
+- either the code that depends on AirConsole is temporally disabled (by using an Assembly Definition that is excluded on the current platform for example)
+- or import the package `Assets/AirConsole/airconsole-code.unitypackage` manually
+
+3. If you do not have any custom additions to the android manifest or gradle files, you can delete `Assets/Plugins/Android`. We now ensure that the build gets correctly prepared and configured with the AirConsole requirements for TV and Automotive platforms.
+
+*Important note:* Unity 2019 is no longer supported. With this, we also remove the `Assets/WebGLTemplates/Airconsole` template.
+
+
 ## Upgrading from v2.14- to v2.5.0
 
 1. The content of airconsole-unity-plugin.js has changed.
