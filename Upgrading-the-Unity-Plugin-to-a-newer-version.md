@@ -1,6 +1,3 @@
-
-# Upgrade the Unity Plugin to the current version
-
 ## Upgrading v2.6.0
 
 With the airconsole-unity-plugin 2.6.0 we introduce new capabilities and Assembly Definitions.
