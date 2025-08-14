@@ -5,29 +5,21 @@ Due to that, we needed to update the folder structure and code locations, an ope
 
 ### 1. Before importing the plugin
 
-#### 1.1 Delete the following directories.
-  - `Assets/AirConsole/examples`
-  - `Assets/AirConsole/scripts`
-  - `Assets/AirConsole/unity-webview`
-  
-you can alternatively also delete the complete `Assets/AirConsole` directory from your project.
+#### 1.1 Upgrade to Unity 2022 or newer
 
+If you use Unity 2019, 2020 or 2021, you will need to update the project to an actively supported Unity LTS version (Unity 2022.3 or Unity 6+) to use the AirConsole plugin.
+
+*Note:* With Unity 2019 no longer supported, you can also remove the `Assets/WebGLTemplates/Airconsole` template if it still is in your project.
 
 #### 1.2 Ensure the AirConsole plugin is in the correct location 
 
-If you moved `Assets/AirConsole` to a different location, ensure it is located at `Assets/AirConsole` or complete deleted. Starting with v2.6.0 of the plugin, the tooling expects the AirConsole plugin to be found in `Assets/AirConsole`
+If you moved `Assets/AirConsole` to a different location, ensure it is located at `Assets/AirConsole` or complete deleted. Starting with v2.6.0 of the plugin, the tooling expects the AirConsole plugin to be found in `Assets/AirConsole`. If it doesn't, the plugin will stop to work.
 
+### 2. The version of the airconsole api has changed.
+   Search for a script usage like `src="https://www.airconsole.com/api/airconsole-1.8.0.js"`, `src="https://www.airconsole.com/api/airconsole-1.9.0.js"` or `src="https://www.airconsole.com/api/airconsole-latest.js"` in your controller and replace it with `src="https://www.airconsole.com/api/airconsole-1.10.0.js"`
 
-### 2. For the upgrade process to work correctly, you need to ensure that
-- either the code that depends on AirConsole is temporally disabled (by using an Assembly Definition that is excluded on the current platform for example)
-- or import the package `Assets/AirConsole/airconsole-code.unitypackage` manually
-
-### 3. The version of the airconsole api has changed.
-   Search for a script usage like `src="https://www.airconsole.com/api/airconsole-1.8.0.js"`, `src="https://www.airconsole.com/api/airconsole-1.9.0.js"` or `src="https://www.airconsole.com/api/airconsole-latest.js"` and replace it with `src="https://www.airconsole.com/api/airconsole-1.10.0.js"`
-
-### 4. If you do not have any custom additions to the AndroidManifest or gradle files, you can delete `Assets/Plugins/Android`. We now ensure that the build gets correctly prepared and configured with the AirConsole requirements for TV and Automotive platforms.
-
-*Important note:* Unity 2019 is no longer supported. With this, we also remove the `Assets/WebGLTemplates/Airconsole` template.
+### 3. If you do not have any custom additions to the AndroidManifest or gradle files, you can delete `Assets/Plugins/Android`.
+AirConsole now ensures that the build gets correctly prepared and configured with the AirConsole requirements for TV and Automotive platforms independent of the initial state of these files.
 
 
 ## Upgrading from v2.14- to v2.5.0
