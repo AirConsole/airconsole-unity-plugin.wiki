@@ -18,7 +18,11 @@ If you moved `Assets/AirConsole` to a different location, ensure it is located a
 ### 2. The version of the airconsole api has changed.
    Search for a script usage like `src="https://www.airconsole.com/api/airconsole-1.8.0.js"`, `src="https://www.airconsole.com/api/airconsole-1.9.0.js"` or `src="https://www.airconsole.com/api/airconsole-latest.js"` in your controller and replace it with `src="https://www.airconsole.com/api/airconsole-1.10.0.js"`
 
-### 3. If you do not have any custom additions to the AndroidManifest or gradle files, you can delete `Assets/Plugins/Android`.
+### 3. AirConsole now uses ASMDEFs
+
+If you use Assembly Definitions for your own code, you will need to reference AirConsole.Runtime as a dependency for your project to compile again.
+
+### 4. If you do not have any custom additions to the AndroidManifest or gradle files, you can delete `Assets/Plugins/Android`.
 AirConsole now ensures that the build gets correctly prepared and configured with the AirConsole requirements for TV and Automotive platforms independent of the initial state of these files.
 
 
